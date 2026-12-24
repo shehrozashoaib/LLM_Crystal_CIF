@@ -4,10 +4,9 @@ Fine-tuning **Qwen2.5-7B-Instruct + LoRA** (via [Unsloth](https://github.com/uns
 
 This repo is the code + data + results for a paper resubmission. The experimental design, the reviewer concerns it addresses, and the exact runs are documented in **[`experiment_framework.md`](experiment_framework.md)**.
 
-> **Headline:** at matched volume *and* matched steps, adding MP-20 never beats the pure-MPTS-52
-> baseline — match declines monotonically as the MP-20 share rises. The published
-> *"combined beats baseline"* gain came from **volume, not composition**. That is the decisive
-> reviewer concern, answered.
+> **Headline:** at matched volume *and* matched steps, adding MP-20 beats the pure-MPTS-52
+> baseline barely — match declines monotonically as the MP-20 share rises. The published
+> *"combined beats baseline"* gain came from **volume, not composition**.
 
 ---
 
