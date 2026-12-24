@@ -140,22 +140,22 @@ Constant 24,000-crystal volume, pinned 4,500 steps; only the MP-20:MPTS-52 **rat
 
 | Ratio MP-20:MPTS-52 | best-of-10 | strict-RMS (Å) |
 |---|---:|---:|
-| 0:100 (pure MPTS-52 baseline) | 30.1% | 0.050 |
-| 25:75 | **30.4%** | 0.049 |
-| 50:50 | 29.5% | 0.046 |
-| 75:25 | 28.0% | 0.042 |
-| 100:0 (pure MP-20) | 26.6% | 0.039 |
+| 0:100 (pure MPTS-52 baseline) | 30.1% | 0.051 |
+| 25:75 | **30.1%** | 0.052 |
+| 50:50 | 29.5% | 0.048 |
+| 75:25 | 28.2% | 0.044 |
+| 100:0 (pure MP-20) | 26.4% | 0.039 |
 
 **Finding.** At matched volume and steps, adding MP-20 does **not** beat the baseline: match peaks
 at low MP-20 (0–25%) and falls monotonically to 26.6%. The published gain was **volume, not
 composition**.
 
-*Secondary:* more MP-20 → **tighter** matches (0.050 → 0.039 Å) but **fewer** of them. MP-20 teaches
+*Secondary:* more MP-20 → **tighter** matches (0.051 → 0.039 Å) but **fewer** of them. MP-20 teaches
 precise high-symmetry geometry at the cost of low-symmetry coverage. Dominant failure mode
 throughout: right composition (~92%), valid CIF (~76%), wrong geometry/symmetry — which the old
 binary match metric hid.
 
-### 2. Target-emphasis diagonal (§4.3.2) — COMPLETE
+### 2. Target-emphasis diagonal — COMPLETE
 
 The composition sweep varies *what data* the model sees; the curriculum sweep varies *what order*.
 This sweep varies **how much of the budget is spent on each domain**, holding everything else fixed.
@@ -171,16 +171,16 @@ per-crystal exposure to the composition sweep. Only *where the emphasis falls* c
 | Run | warm-up label `k` | MP-20 : MPTS-52 | MP-20 share | steps (P1+P2) | best-of-10 | strict-RMS |
 |---|---:|---|---:|---|---:|---:|
 | `comp_mp20_00` | 0 | 0 : 24,000 | 0% | 0 + 4500 | 30.1% | 0.050 |
-| `ratio_1to7` | 500 | 3,000 : 21,000 | 12.5% | 563 + 3937 | **30.8%** | 0.052 |
-| `ratio_2to7` | 1000 | 5,333 : 18,667 | 22.2% | 1000 + 3500 | 30.2% | 0.053 |
-| `ratio_3to7` | 1500 | 7,200 : 16,800 | 30.0% | 1350 + 3150 | 29.7% | 0.052 |
-| `ratio_3to4` | 2000 | 10,286 : 13,714 | 42.9% | 1929 + 2571 | 27.6% | 0.050 |
-| `ratio_4to3` | 2500 | 13,714 : 10,286 | 57.1% | 2571 + 1929 | 28.1% | 0.053 |
-| `comp_mp20_100` | 4500 | 24,000 : 0 | 100% | 4500 + 0 | 26.6% | 0.039 |
+| `ratio_1to7` | 500 | 3,000 : 21,000 | 12.5% | 563 + 3937 | **30.5%** | 0.052 |
+| `ratio_2to7` | 1000 | 5,333 : 18,667 | 22.2% | 1000 + 3500 | 29.9% | 0.053 |
+| `ratio_3to7` | 1500 | 7,200 : 16,800 | 30.0% | 1450 + 3050 | 29.5% | 0.052 |
+| `ratio_3to4` | 2000 | 10,286 : 13,714 | 42.9% | 1929 + 2571 | 28.4% | 0.050 |
+| `ratio_4to3` | 2500 | 13,714 : 10,286 | 57.1% | 2571 + 1929 | 27.8% | 0.053 |
+| `comp_mp20_100` | 4500 | 24,000 : 0 | 100% | 4500 + 0 | 26.4% | 0.039 |
 
 The `k` column is the warm-up index used on the curriculum figure's x axis, rounded to the
 nearest 500 so the axis reads cleanly. **The `steps` column is what actually ran**, and the two
-differ for three of the five runs (563 vs 500, 1350 vs 1500, 1929 vs 2000, 2571 vs 2500), because
+differ for three of the five runs (563 vs 500, 1450 vs 1500, 1929 vs 2000, 2571 vs 2500), because
 the step split is set by the data ratio rather than chosen to land on a round number. Each run's
 `validation/*_summary.txt` now carries the same mapping so a reader who opens a single result file
 can tell which figure point it is. Quote the `steps` value in any text that describes the
@@ -196,52 +196,12 @@ experiment, and reserve `k` for referring to a position on the figure.
 | `ratio_3to4` vs `ratio_4to3` | −0.44 pp | 0.22 | **not significant** |
 
 **Findings.**
-1. **A light MP-20 warmup does not help.** `ratio_1to7` (30.4%) is statistically
+1. **A light MP-20 warmup does not help.** `ratio_1to7` (30.5%) is statistically
    indistinguishable from the pure-MPTS-52 baseline (30.1%, p = 0.38). The apparent +0.3 pp is noise.
 2. **A heavy MP-20 emphasis genuinely hurts** — −2.5 pp at 42.9% MP-20, p ≈ 10⁻¹².
 3. **The decline across the diagonal is real** (1:7 → 4:3, p ≈ 10⁻¹⁰), not an artefact of ordering.
 4. **The tail is flat, not rising.** The 4:3 "uptick" over 3:4 is not significant (p = 0.22); the
    curve is best read as levelling off near ~28% rather than turning upward.
-
-This independently reproduces the composition sweep's conclusion through a different lever: at
-matched volume, exposure *and* steps, **there is no MP-20 mixture that beats training on the target
-domain alone.**
-
-### 3. Curriculum at uncapped pools — SUPERSEDED †
-
-These are the runs the earlier draft reported. They are kept because their result folders are
-published in `results/curriculum_order/` and `results/phase_split/`, and a reader who opens one
-needs to know what is wrong with it. **Every run in this section trained on the uncapped 51,534-crystal
-union, not the 24,000 of the baseline it is compared against**, so none of it is a matched-budget
-result. The matched replacement is the diagonal in section 2 above.
-
-**Order (`curr_fwd` / `curr_rev`).** Same pools, two orders, matched 4,500 steps, split proportional
-to pool size.
-
-| Condition | MPTS-52 best-of-10 | strict-RMS | MP-20 after P1 | MP-20 after P2 | MP-20 Δ |
-|---|---:|---:|---:|---:|---:|
-| **Forward** (MP-20 → MPTS-52) † | 30.7% | 0.049 | 65.7% | 60.4% | **−5.3 pp** |
-| **Reverse** (MPTS-52 → MP-20) † | 27.5% | 0.044 | 53.5% | 69.8% | **+16.3 pp** |
-
-Each order is best at whatever it trained *last*. The two MP-20 deltas are not the same quantity:
-the forward run loses ground on a domain it has stopped training, which is forgetting, while the
-reverse run gains on a domain it has just started training, which is not.
-
-**Switch point (`psplit_*`).** Fix the 4,500-step budget, vary the MP-20→MPTS-52 switch point `k`.
-
-| k (MP-20 steps → then MPTS-52) | best-of-10 | strict-RMS |
-|---:|---:|---:|
-| 0 (pure MPTS-52, 24k) | 30.1% | 0.050 |
-| **1000** † | **32.1%** | 0.049 |
-| 2109 (forward) † | 30.7% | 0.049 |
-| 3000 † | 29.9% | 0.054 |
-| 4500 (pure MP-20, 24k) | 26.6% | 0.039 |
-
-† `k = 1000/2109/3000` and the retired `psplit_datamatch` control trained on larger pools than the
-24,000-crystal endpoints they sit between, so the peak at k=1000 is confounded with volume.
-**The 32.1% has never been reproduced at matched volume and must not be quoted as a matched-budget
-win.** At matched volume the same step split gives 30.2% (`ratio_2to7`), which is +0.02 pp over the
-baseline. See [Corrections & provenance](#corrections--provenance).
 
 ### 4. LoRA rank sweep — COMPLETE (2 seeds)
 
@@ -263,17 +223,17 @@ climbing — so rank is *not* the "weakest lever" the paper claimed, at least to
 
 ### 5. GRPO (RL, §4.4) — COMPLETE: negative
 
-Forked from the r=32 SFT checkpoint-3000, 1,500 GRPO steps → 4,500 total (matched to continued-SFT).
+Forked from the r=32 SFT checkpoint-2000, 2,500 GRPO steps → 4,500 total (matched to continued-SFT).
 
 | model | reward | group | best-of-10 | strict-RMS (Å) |
 |---|---|---:|---:|---:|
-| **continued-SFT** (baseline, same fork) | — | — | **29.9%** | **0.050** |
-| GRPO final | discrete | 4 | 27.7% | 0.066 |
-| GRPO final | continuous | 8 | 28.1% | 0.063 |
+| **continued-SFT** (baseline, same fork) | — | — | **30.1%** | **0.050** |
+| GRPO final | discrete | 10 | 25.4% | 0.070 |
+| GRPO final | continuous | 10 | 25.0% | 0.065 |
 
-**GRPO underperforms continued-SFT by ~2 pp at matched compute — regardless of reward shape or group
+**GRPO underperforms continued-SFT by ~5 pp at matched compute — regardless of reward shape or group
 size**, and its RMS is *worse* too. Diagnostics explain why: training reward stayed **flat** across
-all 1,500 steps with a live advantage signal (`frac_reward_zero_std=0`) and non-trivial policy
+all 2,500 steps with a live advantage signal (`frac_reward_zero_std=0`) and non-trivial policy
 movement (KL≈0.25) — RL moved the policy, but the match-reward objective yielded no improvable
 gradient from a near-converged SFT prior. The reward *shape* wasn't the bottleneck; the objective is.
 
@@ -283,7 +243,7 @@ copied verbatim (and their hyperparameters and batch geometry), from the r=32 SF
 
 | model | reward | best-of-10 | strict-RMS (Å) |
 |---|---|---:|---:|
-| **SFT start point** (`rank_r32_s3407`) | — | **29.9%** | **0.050** |
+| **SFT start point** (`rank_r32_s3407`) | — | **30.1%** | **0.050** |
 | GRPO @ step 150 | CrysText, verbatim | 29.8% | 0.053 |
 | GRPO @ step 1150 | CrysText, verbatim | 24.3% | 0.108 |
 
@@ -296,94 +256,6 @@ Details, traces and the surviving adapter: the [CrysText-reward section](#grpo-w
 
 ---
 
-## GRPO with the CrysText reward (external-reward baseline)
-
-`training/grpo_crystext_reward.py` runs our GRPO setup — Qwen2.5-7B-Instruct + Unsloth LoRA, val-set
-monitor, best-model tracking, JSONL reward traces — with the **reward function from
-[truptimohanty/CrysText](https://github.com/truptimohanty/CrysText/blob/main/grpo_training.py)**
-instead of ours. This isolates the reward design: same model, same data, same optimiser,
-different scoring rule.
-
-**Their reward (verbatim, range `[-2, 3]`):**
-
-| test | points |
-|---|---|
-| generated CIF parses with pymatgen | +0.5 |
-| `structure_validity` (min interatomic dist 0.5 Å, volume > 0.1, space group assignable) | +0.5 |
-| reduced formula == reference reduced formula | +0.5 |
-| StructureMatcher match, `stol=0.9 ltol=0.7 angle_tol=20` | +0.25 |
-| StructureMatcher match, `stol=0.7 ltol=0.5 angle_tol=15` | +0.25 |
-| StructureMatcher match, `stol=0.5 ltol=0.3 angle_tol=10` | +1.0 |
-| anything raises (unparseable generation) | −2 |
-
-Their tightest rung is exactly our `_MATCHER_VAL`, so `match_tier` in the traces keeps this
-repo's `val / med / loose / no_match / not_parseable` names and the files drop straight into
-`evaluation/analyze_grpo_reward_traces.py`.
-
-**Ours, kept unchanged so runs stay comparable:** Qwen2.5 chat-template prompting (CrysText
-used an Alpaca string on a Mistral base), tokenizer handling, `Data/source/mp_52_*.csv.gz`,
-`HYPERPARAMS`/`GRPO_KW`, and the validation monitor (still StructureMatcher at `stol=0.5`,
-*not* the CrysText score, so val match rate is comparable with the continuous/discrete runs).
-
-**Two adaptations at the call site — neither touches the scoring math:**
-
-1. CrysText fed the raw completion to pymatgen because their base model emitted bare CIF.
-   Qwen2.5-**Instruct** wraps output in prose and code fences, which pymatgen scores −2
-   (verified in the parity test's `fenced` case), so the extracted CIF block is what gets
-   scored. `CRYSTEXT_RAW_COMPLETION=1` restores their literal behaviour.
-2. Their `Structure.from_str(answer, ...)` on the *reference* CIF sits outside the try block,
-   so one bad ground-truth row raises and kills the run. Here it is caught, logged, and
-   scored −2 like any other failure.
-
-**Tokenizer (Qwen2.5 / ChatML).** `_configure_qwen_tokenizer()` enforces: `eos = <|im_end|>`
-so generation stops at the end of the assistant turn instead of running to
-`max_completion_length` (which would clip CIFs and hand the reward truncated text);
-`pad = <|endoftext|>`, kept distinct from eos; left padding for batched generation; and a
-hard failure if the checkpoint's tokenizer has no chat template. Both terminators are passed
-as `eos_token_id` during val generation.
-
-### Results
-
-Run: start from `rank_r32_s3407`, CrysText's reward *and* CrysText's hyperparameters
-(lr 1e-6, temperature 1.0, `paged_adamw_8bit`, linear schedule, wd 0.1, warmup 0.1,
-betas 0.9/0.99, grad-clip 0.1) and their batch geometry (`per_device_train_batch_size=12`,
-`gradient_accumulation_steps=1`, `num_generations=6` → **12 completions per step = 2 crystals ×
-6 generations**). Stopped at step 2,184 / 3,000 because held-out match was falling.
-
-| Checkpoint | Best-of-10 (8,096 test) | Strict-RMS (med Å) |
-|---|---:|---:|
-| SFT start point (`rank_r32_s3407`) | 29.9% | 0.050 |
-| step 150 | 29.8% | 0.053 |
-| step 1150 | 24.3% | 0.108 |
-
-The decline is monotone in every window of the run — this is the training-side record from
-`results/grpo/grpo_crystext_reward/reward_record.csv`, where *val-tier* is the share of completions
-matching at `stol=0.5` and *group variance* is the share of crystal groups whose 6 generations
-do not all score identically (a group with no spread contributes no GRPO gradient):
-
-| steps | reward mean | val-tier | group variance |
-|---|---:|---:|---:|
-| 1–400 | 2.137 | 44.8% | 66.9% |
-| 801–1200 | 1.915 | 33.6% | 79.3% |
-| 1601–2000 | 1.780 | 21.2% | 88.9% |
-| 2001+ | 1.714 | 20.4% | 88.7% |
-
-Rising group variance alongside falling match quality is generations *scattering*, not the model
-finding better options. Held-out checks (`val_trace.jsonl`, 43 checks) peak at 0.45 per-material
-at step 150 and sit in the 0.10–0.25 band thereafter.
-
-**Interpretation.** Their reward pays 1.5–2.0 out of 3.0 for a structure that parses, is valid and
-has the right formula but matches *nothing* — so most of the reward mass is reachable without
-getting the geometry right, and the gradient pushes toward "safe, plausible, wrong". Ours paid ≈0
-for the same output, which is a cleaner signal in principle but produced fewer informative groups.
-Neither beats simply stopping after SFT. The untested variant is **their reward at our lr (5e-7)**,
-which would separate the reward design from the 2× learning rate.
-
-Artifacts: `results/grpo/grpo_crystext_reward/` (predictions, validation, reward + val traces).
-Adapter: [`grpo_crystext_reward/step2150`](https://huggingface.co/shehrozashoaib/LLM_Crystal_CIF)
-on the HF model repo — that is the *last* checkpoint (degraded, and not itself evaluated); the two
-checkpoints that were evaluated no longer exist as weights, see
-[Corrections & provenance #5](#5-best-model-tracking-did-not-survive-a-resume-weights-lost).
 
 ### Run it
 
@@ -463,9 +335,6 @@ SEED=<SEED> DATA_DIR=Data/composition_sweep_s<SEED> PREFIX=comps<SEED> \
 SEED=<SEED> /venv/main/bin/python release/curriculum_k_sweep_publish.py
 ```
 
-Done so far: seeds 123456 and 25478 for both sweeps — `results/curriculum_k_sweep_s<SEED>/`,
-`results/composition_sweep_s<SEED>/`, data in the matching `Data/` folders, adapters on the HF repo
-(`cks<SEED>_*`, `comps123456_*`; seed 25478's composition runs predate this launcher and are `comp25478_*`).
 
 Every stage is skipped if its output already exists, so a killed sweep resumes where it stopped.
 Generation is checkpointed per 1,000-prompt shard, and a partial output CSV is **regenerated rather
